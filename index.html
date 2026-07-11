@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toc Gourmet Sacolés | Geladinho Gourmet Premium</title>
+    <!-- Meta tags de SEO -->
+    <meta name="description" content="Geladinho Gourmet super cremoso feito com Leite Ninho, Leite Condensado e Leite em Pó, sem adição de água. Peça já pelo WhatsApp! Cabo Frio - RJ.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Remix Icons para ícones modernos -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Barra de Navegação -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-accent">Toc</span> Gourmet <span class="logo-tag">Sacolés</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#cardapio" class="nav-link"><i class="ri-restaurant-line"></i> Cardápio</a>
+                <a href="#dicas" class="nav-link"><i class="ri-lightbulb-line"></i> Dicas</a>
+                <a href="#game" class="nav-link"><i class="ri-gamepad-line"></i> Jogar & Ganhar</a>
+                <a href="#contato" class="nav-link"><i class="ri-map-pin-line"></i> Contato</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="admin-toggle" class="btn btn-outline btn-admin" title="Alternar Modo de Edição (Admin)">
+                    <i class="ri-settings-3-line"></i>
+                    <span>Modo Editor</span>
+                </button>
+                <button id="cart-toggle" class="btn btn-primary btn-cart-trigger">
+                    <i class="ri-shopping-cart-2-line"></i>
+                    <span class="cart-badge" id="cart-badge-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Admin Ativo -->
+    <div id="admin-banner" class="admin-banner hidden">
+        <div class="banner-content">
+            <i class="ri-edit-box-line animate-pulse"></i>
+            <span><strong>Modo de Edição Ativo.</strong> Você pode clicar nos lápis de edição nos preços, alterar fotos dos sabores e atualizar dados de contato.</span>
+        </div>
+        <button id="admin-banner-close" class="btn-close-banner">&times;</button>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-info">
+                    <span class="hero-badge"><i class="ri-star-fill"></i> 100% Artesanal & Gourmet</span>
+                    <h1>Os Geladinhos mais Cremosos de <span class="text-gradient">Cabo Frio</span></h1>
+                    <p class="hero-desc">
+                        Todos feitos com <strong>Leite Ninho, Leite Condensado e Leite em Pó</strong>. Zero adição de água. Sabor incomparável e cremosidade extrema que derrete na boca!
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature-tag"><i class="ri-checkbox-circle-fill"></i> Sem água adicionada</div>
+                        <div class="feature-tag"><i class="ri-checkbox-circle-fill"></i> Ingredientes premium</div>
+                        <div class="feature-tag"><i class="ri-checkbox-circle-fill"></i> Super Cremoso</div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#cardapio" class="btn btn-primary btn-lg"><i class="ri-shopping-bag-line"></i> Ver Cardápio</a>
+                        <a href="#game" class="btn btn-secondary btn-lg"><i class="ri-gamepad-line"></i> Jogar & Ganhar Desconto</a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <div class="hero-circle-bg"></div>
+                    <img id="hero-img" src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&auto=format&fit=crop&q=80" alt="Geladinhos Gourmet Cremosos" class="hero-img">
+                    <button class="btn-edit-image hidden-admin-only" id="edit-hero-img-btn" title="Alterar Imagem de Destaque">
+                        <i class="ri-pencil-fill"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="wave-divider">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,55.05,16.27,84.38,22.88,153.29,38.4,228.31,63.7,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Painel de Administração WhatsApp Business (Simulador) -->
+        <section id="admin-panel" class="admin-panel hidden">
+            <div class="container">
+                <div class="card panel-card">
+                    <div class="panel-header">
+                        <h2><i class="ri-whatsapp-fill color-whatsapp"></i> Painel de Configurações da Loja (WhatsApp Business)</h2>
+                        <p>Configure os dados de atendimento e entrega que serão usados no site e nos pedidos.</p>
+                    </div>
+                    <form id="admin-settings-form" class="panel-grid">
+                        <div class="form-group">
+                            <label for="shop-whatsapp"><i class="ri-phone-fill"></i> WhatsApp de Contato</label>
+                            <input type="text" id="shop-whatsapp" value="22992623997" placeholder="Ex: 22992623997">
+                            <small>Apenas números com DDD (ex: 22992623997)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="shop-address"><i class="ri-map-pin-2-fill"></i> Endereço da Loja</label>
+                            <input type="text" id="shop-address" value="Jardim Caiçara, Cabo Frio - RJ" placeholder="Endereço Completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="shop-delivery-fee"><i class="ri-money-dollar-circle-fill"></i> Taxa de Entrega (R$)</label>
+                            <input type="number" id="shop-delivery-fee" value="5.00" step="0.50" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="shop-welcome-msg"><i class="ri-message-2-fill"></i> Mensagem de Boas-vindas</label>
+                            <textarea id="shop-welcome-msg" rows="2" placeholder="Mensagem inicial no WhatsApp...">Olá! Gostaria de fazer um pedido da Toc Gourmet Sacolés:</textarea>
+                        </div>
+                        <div class="form-group full-width btn-group-right">
+                            <button type="button" id="save-settings-btn" class="btn btn-primary"><i class="ri-save-line"></i> Salvar Configurações</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cardápio Section -->
+        <section id="cardapio" class="cardapio">
+            <div class="container">
+                <div class="section-title text-center">
+                    <span class="sub-title">Cardápio de Delícias</span>
+                    <h2>Nossos Sabores Gourmet</h2>
+                    <p class="section-desc">Escolha os seus sabores preferidos abaixo. Ative o <strong>Modo Editor</strong> para alterar preços e fotos das delícias!</p>
+                </div>
+
+                <div class="menu-categories">
+                    <button class="btn btn-category active" data-category="todos">Todos</button>
+                    <button class="btn btn-category" data-category="cremoso">Super Cremosos</button>
+                    <button class="btn btn-category" data-category="fruta">Frutas Gourmet</button>
+                    <button class="btn btn-category" data-category="especial">Especiais da Casa</button>
+                </div>
+
+                <!-- Grid de Sabores -->
+                <div class="flavors-grid" id="flavors-grid">
+                    <!-- Gerado dinamicamente via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Mini-Game Section -->
+        <section id="game" class="game-section">
+            <div class="container">
+                <div class="game-wrapper">
+                    <div class="game-info-side">
+                        <span class="game-badge"><i class="ri-gamepad-line"></i> Desafio Premiado</span>
+                        <h2>Mini-Game: Memória Gourmet 🍦</h2>
+                        <p>Encontre os pares de ingredientes e sabores do nosso sacolé no menor tempo possível!</p>
+                        
+                        <div class="game-instructions">
+                            <div class="inst-item">
+                                <i class="ri-timer-line"></i>
+                                <span>Complete em menos de <strong>45 segundos</strong></span>
+                            </div>
+                            <div class="inst-item">
+                                <i class="ri-award-line"></i>
+                                <span>Ganhe <strong>10% de desconto</strong> no seu pedido via WhatsApp</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats do Jogo -->
+                        <div class="game-stats">
+                            <div class="stat-card">
+                                <span class="stat-label">Tempo</span>
+                                <span class="stat-value" id="game-time">00s</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Movimentos</span>
+                                <span class="stat-value" id="game-moves">0</span>
+                            </div>
+                        </div>
+
+                        <div class="game-actions">
+                            <button id="start-game-btn" class="btn btn-primary btn-lg"><i class="ri-play-fill"></i> Começar Desafio</button>
+                        </div>
+
+                        <!-- Cupom Ganho -->
+                        <div id="coupon-display" class="coupon-display hidden">
+                            <div class="coupon-card">
+                                <i class="ri-coupon-3-fill icon-coupon"></i>
+                                <div>
+                                    <h4 class="coupon-title">Parabéns! Você ganhou!</h4>
+                                    <p class="coupon-code">Cupom: <strong id="promo-code">CREMOSO10</strong></p>
+                                    <span class="coupon-desc">*Cupom copiado e será anexado no WhatsApp!</span>
+                                </div>
+                                <button id="copy-coupon-btn" class="btn btn-outline btn-sm" title="Copiar código"><i class="ri-file-copy-line"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-board-side">
+                        <div class="game-board-container disabled" id="game-board-container">
+                            <div class="game-board" id="game-board">
+                                <!-- Cards gerados via JS -->
+                            </div>
+                            <div class="game-overlay" id="game-overlay">
+                                <i class="ri-lock-line icon-lock"></i>
+                                <p>Clique em <strong>Começar Desafio</strong> ao lado para desbloquear o tabuleiro!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dicas & Sugestões Section -->
+        <section id="dicas" class="dicas-section">
+            <div class="container">
+                <div class="section-title text-center">
+                    <span class="sub-title">Dicas & Curiosidades</span>
+                    <h2>Dicas de Sabores e Conservação</h2>
+                    <p class="section-desc">Descubra as melhores formas de saborear e encomendar o seu sacolé gourmet.</p>
+                </div>
+
+                <div class="dicas-grid">
+                    <div class="dica-card">
+                        <div class="dica-icon"><i class="ri-temp-cold-line"></i></div>
+                        <h3>Como Conservar</h3>
+                        <p>Mantenha seus sacolés no congelador ou freezer a uma temperatura de pelo menos -18°C. Retire cerca de 1 a 2 minutos antes de consumir para uma cremosidade ainda mais perfeita!</p>
+                    </div>
+                    <div class="dica-card">
+                        <div class="dica-icon"><i class="ri-cup-line"></i></div>
+                        <h3>Dica Gourmet</h3>
+                        <p>Nossos sacolés são feitos com base pura de Leite Ninho e Leite Condensado de alta qualidade, sem adição de uma única gota d'água. Por isso, são extremamente macios e não cristalizam com gelo!</p>
+                    </div>
+                    <div class="dica-card">
+                        <div class="dica-icon"><i class="ri-cake-3-line"></i></div>
+                        <h3>Eventos & Festas</h3>
+                        <p>Que tal a Toc Gourmet no seu aniversário ou casamento? Produzimos versões mini sob encomenda! Faça sua sugestão ou pedido especial entrando em contato direto pelo nosso canal oficial de WhatsApp.</p>
+                    </div>
+                </div>
+
+                <!-- Formulário de Sugestões -->
+                <div class="card sugestao-box">
+                    <div class="sugestao-header">
+                        <h3><i class="ri-chat-smile-2-line"></i> Envie sua Sugestão ou Dúvida</h3>
+                        <p>Sua opinião é fundamental para a Toc Gourmet Sacolés. Envie suas sugestões de novos sabores ou elogios!</p>
+                    </div>
+                    <form id="sugestao-form" class="sugestao-form">
+                        <div class="form-row">
+                            <input type="text" id="sugestao-nome" placeholder="Seu Nome" required>
+                            <input type="email" id="sugestao-email" placeholder="Seu E-mail (Opcional)">
+                        </div>
+                        <textarea id="sugestao-texto" rows="3" placeholder="Escreva aqui sua dica ou sugestão de sabor..." required></textarea>
+                        <button type="submit" class="btn btn-primary"><i class="ri-send-plane-fill"></i> Enviar Sugestão</button>
+                    </form>
+                    <div id="sugestao-feedback" class="sugestao-feedback hidden">
+                        <i class="ri-checkbox-circle-fill"></i> Sugestão recebida! Muito obrigado por nos ajudar a melhorar.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato / Rodapé Section -->
+        <section id="contato" class="contato-section">
+            <div class="container">
+                <div class="contato-wrapper">
+                    <div class="contato-info">
+                        <h2>Fale Conosco & Faça seu Pedido</h2>
+                        <p class="contato-subtext">Estamos localizados em Cabo Frio e entregamos em diversos bairros!</p>
+                        
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="ri-map-pin-2-fill text-gradient"></i>
+                                <div>
+                                    <h4>Nosso Endereço</h4>
+                                    <p id="contato-address-text">Jardim Caiçara, Cabo Frio - RJ, Brasil</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="ri-whatsapp-fill text-gradient"></i>
+                                <div>
+                                    <h4>WhatsApp</h4>
+                                    <p id="contato-phone-text">(22) 99262-3997</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="ri-time-fill text-gradient"></i>
+                                <div>
+                                    <h4>Atendimento</h4>
+                                    <p>Quarta a Domingo, das 12h às 19h</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botão com Link do Google Maps fake para a localização -->
+                        <a href="https://maps.google.com/?q=Jardim+Caiçara,+Cabo+Frio+-+RJ" target="_blank" class="btn btn-outline btn-maps">
+                            <i class="ri-map-fill"></i> Ver no Google Maps
+                        </a>
+                    </div>
+                    
+                    <div class="contato-map-wrapper">
+                        <div class="map-card">
+                            <!-- Visual elegante de mapa usando gradientes e mockups de localização -->
+                            <div class="map-mockup">
+                                <i class="ri-map-pin-user-line icon-pin-map animate-bounce"></i>
+                                <div class="map-label">
+                                    <strong>Toc Gourmet Sacolés</strong>
+                                    <span>Jardim Caiçara, Cabo Frio - RJ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 <strong>Toc Gourmet Sacolés</strong>. Todos os direitos reservados.</p>
+            <p class="footer-credit">Feito com muito amor, leite Ninho e cremosidade. 🍦</p>
+        </div>
+    </footer>
+
+    <!-- Carrinho Lateral (Sidebar) -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="ri-shopping-cart-line"></i> Seu Carrinho</h3>
+            <button id="cart-sidebar-close" class="btn-close">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Itens do carrinho gerados via JS -->
+            <div class="empty-cart-message">
+                <i class="ri-shopping-basket-line"></i>
+                <p>Seu carrinho está vazio. Escolha alguns sabores deliciosos acima!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="discount-applied hidden" id="discount-indicator">
+                <span><i class="ri-coupon-fill"></i> Cupom CREMOSO10 Ativo</span>
+                <span>-10%</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">R$ 0,00</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Taxa de Entrega:</span>
+                <span id="cart-delivery">R$ 5,00</span>
+            </div>
+            <div class="cart-total-row total-highlight">
+                <span>Total Geral:</span>
+                <span id="cart-total">R$ 5,00</span>
+            </div>
+            <div class="payment-method-container">
+                <label for="payment-method">Forma de Pagamento:</label>
+                <select id="payment-method">
+                    <option value="Pix">Pix (Recomendado)</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                </select>
+            </div>
+            <div class="address-input-container">
+                <label for="delivery-address">Endereço de Entrega:</label>
+                <textarea id="delivery-address" rows="2" placeholder="Rua, número, complemento e bairro para entrega..."></textarea>
+            </div>
+            <button id="btn-checkout" class="btn btn-primary btn-block">
+                <i class="ri-whatsapp-line"></i> Enviar Pedido via WhatsApp
+            </button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Modal de Edição de Sabor (Modo Admin) -->
+    <div id="edit-flavor-modal" class="modal">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h3>Editar Sabor Gourmet</h3>
+                <button class="modal-close" id="close-edit-modal">&times;</button>
+            </div>
+            <form id="edit-flavor-form">
+                <input type="hidden" id="edit-flavor-id">
+                <div class="form-group">
+                    <label for="edit-flavor-name">Nome do Sabor</label>
+                    <input type="text" id="edit-flavor-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-flavor-price">Preço (R$)</label>
+                    <input type="number" id="edit-flavor-price" step="0.10" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-flavor-image-option">Imagem do Sabor</label>
+                    <select id="edit-flavor-image-option">
+                        <option value="url">Inserir URL da Imagem</option>
+                        <option value="upload">Subir Foto Local (Upload)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="group-image-url">
+                    <label for="edit-flavor-image-url">URL da Foto</label>
+                    <input type="url" id="edit-flavor-image-url" placeholder="https://images.unsplash.com/... ou link direto">
+                </div>
+                <div class="form-group hidden" id="group-image-file">
+                    <label for="edit-flavor-image-file" class="file-upload-label">
+                        <i class="ri-upload-cloud-2-line"></i> Escolher Foto Local
+                    </label>
+                    <input type="file" id="edit-flavor-image-file" accept="image/*">
+                    <span id="file-name-display" class="file-name-display">Nenhuma imagem selecionada</span>
+                </div>
+                <div class="form-group">
+                    <label for="edit-flavor-category">Categoria</label>
+                    <select id="edit-flavor-category">
+                        <option value="cremoso">Super Cremoso</option>
+                        <option value="fruta">Fruta Gourmet</option>
+                        <option value="especial">Especial da Casa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-flavor-desc">Descrição curta</label>
+                    <textarea id="edit-flavor-desc" rows="2" required></textarea>
+                </div>
+                <div class="btn-group-right">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-edit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Sabor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Edição Geral da Imagem de Destaque (Hero) -->
+    <div id="edit-hero-modal" class="modal">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h3>Alterar Imagem de Destaque</h3>
+                <button class="modal-close" id="close-hero-modal">&times;</button>
+            </div>
+            <form id="edit-hero-form">
+                <div class="form-group">
+                    <label for="edit-hero-image-option">Opção de Imagem</label>
+                    <select id="edit-hero-image-option">
+                        <option value="url">Inserir URL da Imagem</option>
+                        <option value="upload">Subir Foto Local (Upload)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="hero-group-image-url">
+                    <label for="edit-hero-image-url">URL da Foto</label>
+                    <input type="url" id="edit-hero-image-url" placeholder="Link da imagem Unsplash, etc.">
+                </div>
+                <div class="form-group hidden" id="hero-group-image-file">
+                    <label for="edit-hero-image-file" class="file-upload-label">
+                        <i class="ri-upload-cloud-2-line"></i> Escolher Foto Local
+                    </label>
+                    <input type="file" id="edit-hero-image-file" accept="image/*">
+                    <span id="hero-file-name-display" class="file-name-display">Nenhuma imagem selecionada</span>
+                </div>
+                <div class="btn-group-right">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-hero-edit">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Imagem</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Principal -->
+    <script src="app.js"></script>
+</body>
+</html>
