@@ -225,6 +225,16 @@ function loadSettings() {
         heroImg.src = savedHero;
     }
 
+    // Carregar logo personalizada
+    const savedLogo = localStorage.getItem("toc_logo");
+    if (savedLogo) {
+        document.getElementById("shop-logo").src = savedLogo;
+        const logoUrlInput = document.getElementById("shop-logo-url");
+        if (logoUrlInput && !savedLogo.startsWith("data:")) {
+            logoUrlInput.value = savedLogo;
+        }
+    }
+
     // Atualizar UI com dados de contato
     updateContactUI();
 }
@@ -295,6 +305,19 @@ function renderFlavors(filterCategory = "todos") {
         `;
         flavorsGrid.appendChild(card);
     });
+
+    // Se estiver em modo admin, adiciona o card para adicionar novo sabor
+    if (isAdminMode) {
+        const addCard = document.createElement("div");
+        addCard.className = "flavor-card card-add-new";
+        addCard.innerHTML = `
+            <div class="card-add-new-icon"><i class="ri-add-circle-line"></i></div>
+            <h3 class="card-add-new-title">Adicionar Sabor</h3>
+            <p class="card-add-new-desc">Clique aqui para criar um novo sabor no cardápio</p>
+        `;
+        addCard.addEventListener("click", openAddFlavorModal);
+        flavorsGrid.appendChild(addCard);
+    }
 }
 
 // --- Modo Editor (Admin) ---
@@ -305,16 +328,41 @@ function toggleAdminMode() {
     adminBanner.classList.toggle("hidden", !isAdminMode);
     adminPanelSection.classList.toggle("hidden", !isAdminMode);
 
+    // Re-renderizar sabores para incluir/ocultar card de adicionar sabor
+    const activeCategoryBtn = document.querySelector(".btn-category.active");
+    const activeCat = activeCategoryBtn ? activeCategoryBtn.getAttribute("data-category") : "todos";
+    renderFlavors(activeCat);
+
     if (isAdminMode) {
         window.scrollTo({ top: adminPanelSection.offsetTop - 100, behavior: 'smooth' });
     }
 }
 
-// --- Modal de Edição de Sabor ---
+// --- Modal de Edição/Adição de Sabor ---
+window.openAddFlavorModal = function() {
+    document.getElementById("modal-flavor-title").innerText = "Adicionar Sabor Gourmet";
+    document.getElementById("edit-flavor-id").value = "";
+    document.getElementById("edit-flavor-name").value = "";
+    document.getElementById("edit-flavor-price").value = "";
+    document.getElementById("edit-flavor-category").value = "cremoso";
+    document.getElementById("edit-flavor-desc").value = "Todos feitos com leite ninho, leite condensado e leite em pó, sem adição de água, super cremoso.";
+
+    // Reset inputs de imagem
+    document.getElementById("edit-flavor-image-url").value = "";
+    fileInput.value = "";
+    fileNameDisplay.innerText = "Nenhuma imagem selecionada";
+    editImageOption.value = "url";
+    groupImageUrl.classList.remove("hidden");
+    groupImageFile.classList.add("hidden");
+
+    editFlavorModal.classList.add("open");
+};
+
 window.openEditFlavorModal = function(flavorId) {
     const flavor = flavors.find(f => f.id === flavorId);
     if (!flavor) return;
 
+    document.getElementById("modal-flavor-title").innerText = "Editar Sabor Gourmet";
     document.getElementById("edit-flavor-id").value = flavor.id;
     document.getElementById("edit-flavor-name").value = flavor.name;
     document.getElementById("edit-flavor-price").value = flavor.price;
@@ -450,6 +498,14 @@ function updateCartUI() {
     const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
     cartBadgeCount.innerText = totalItems;
 
+    // Promoção Frete Grátis: a partir de 3 unidades o frete é grátis
+    let currentDeliveryFee = settings.deliveryFee;
+    let isFreeShipping = false;
+    if (totalItems >= 3) {
+        currentDeliveryFee = 0.00;
+        isFreeShipping = true;
+    }
+
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = `
             <div class="empty-cart-message">
@@ -458,6 +514,7 @@ function updateCartUI() {
             </div>
         `;
         cartSubtotalEl.innerText = "R$ 0,00";
+        cartDeliveryEl.innerText = `R$ ${settings.deliveryFee.toFixed(2)}`;
         cartTotalEl.innerText = `R$ ${settings.deliveryFee.toFixed(2)}`;
         return;
     }
@@ -495,10 +552,16 @@ function updateCartUI() {
         discountIndicator.classList.add("hidden");
     }
 
-    const total = subtotal - discount + settings.deliveryFee;
+    const total = subtotal - discount + currentDeliveryFee;
 
     cartSubtotalEl.innerText = `R$ ${subtotal.toFixed(2)}`;
-    cartDeliveryEl.innerText = `R$ ${settings.deliveryFee.toFixed(2)}`;
+    
+    if (isFreeShipping) {
+        cartDeliveryEl.innerHTML = `<span style="text-decoration: line-through; color: var(--dark-light); font-size: 0.85rem;">R$ ${settings.deliveryFee.toFixed(2)}</span> <strong style="color: var(--accent);">Grátis!</strong>`;
+    } else {
+        cartDeliveryEl.innerText = `R$ ${settings.deliveryFee.toFixed(2)}`;
+    }
+    
     cartTotalEl.innerText = `R$ ${total.toFixed(2)}`;
 }
 
@@ -689,7 +752,7 @@ function setupEventListeners() {
     btnCancelHeroEdit.addEventListener("click", closeEditHeroModal);
     editHeroImgBtn.addEventListener("click", openEditHeroModal);
 
-    // Submissão do Formulário de Edição de Sabores
+    // Submissão do Formulário de Edição/Adição de Sabores
     editFlavorForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const id = document.getElementById("edit-flavor-id").value;
@@ -697,25 +760,44 @@ function setupEventListeners() {
         const price = parseFloat(document.getElementById("edit-flavor-price").value);
         const category = document.getElementById("edit-flavor-category").value;
         const desc = document.getElementById("edit-flavor-desc").value;
-        
-        const flavorIndex = flavors.findIndex(f => f.id === id);
-        if (flavorIndex === -1) return;
 
         // Processamento de Imagem
         const saveFlavorData = (imgSource) => {
-            flavors[flavorIndex] = {
-                ...flavors[flavorIndex],
-                name,
-                price,
-                category,
-                desc,
-                img: imgSource
-            };
+            if (id) {
+                // Modo Edição
+                const flavorIndex = flavors.findIndex(f => f.id === id);
+                if (flavorIndex !== -1) {
+                    flavors[flavorIndex] = {
+                        ...flavors[flavorIndex],
+                        name,
+                        price,
+                        category,
+                        desc,
+                        img: imgSource
+                    };
+                }
+            } else {
+                // Modo Criação/Adição
+                const newId = "flavor-" + Date.now();
+                flavors.push({
+                    id: newId,
+                    name,
+                    price,
+                    category,
+                    desc,
+                    img: imgSource || "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&auto=format&fit=crop&q=80"
+                });
+            }
             saveFlavorsToStorage();
-            renderFlavors();
+            
+            // Re-renderizar na categoria ativa
+            const activeCategoryBtn = document.querySelector(".btn-category.active");
+            const activeCat = activeCategoryBtn ? activeCategoryBtn.getAttribute("data-category") : "todos";
+            renderFlavors(activeCat);
+            
             updateCartUI();
             closeEditFlavorModal();
-            alert("Sabor atualizado com sucesso!");
+            alert(id ? "Sabor atualizado com sucesso!" : "Novo sabor adicionado com sucesso!");
         };
 
         if (editImageOption.value === "upload" && fileInput.files.length > 0) {
@@ -723,8 +805,10 @@ function setupEventListeners() {
             reader.onload = (event) => saveFlavorData(event.target.result);
             reader.readAsDataURL(fileInput.files[0]);
         } else {
-            const urlVal = document.getElementById("edit-flavor-url") || document.getElementById("edit-flavor-image-url");
-            saveFlavorData(urlVal.value.trim() || flavors[flavorIndex].img);
+            const urlVal = document.getElementById("edit-flavor-image-url").value.trim();
+            const existingFlavor = id ? flavors.find(f => f.id === id) : null;
+            const fallbackImg = existingFlavor ? existingFlavor.img : "";
+            saveFlavorData(urlVal || fallbackImg);
         }
     });
 
@@ -771,10 +855,12 @@ function setupEventListeners() {
         // Formatação da mensagem do WhatsApp
         let message = `*${settings.welcomeMsg}*\n\n`;
         let subtotal = 0;
+        let totalItems = 0;
 
         cart.forEach(item => {
             const itemTotal = item.price * item.qty;
             subtotal += itemTotal;
+            totalItems += item.qty;
             message += `🔹 *${item.qty}x* ${item.name} - R$ ${item.price.toFixed(2)}/cada (Total: R$ ${itemTotal.toFixed(2)})\n`;
         });
 
@@ -787,8 +873,16 @@ function setupEventListeners() {
             message += `Cupom Desconto: -R$ ${discount.toFixed(2)} (CREMOSO10)\n`;
         }
 
-        message += `Taxa de Entrega: R$ ${settings.deliveryFee.toFixed(2)}\n`;
-        const total = subtotal - discount + settings.deliveryFee;
+        // Promoção Frete Grátis 3+ unidades
+        let currentDeliveryFee = settings.deliveryFee;
+        if (totalItems >= 3) {
+            currentDeliveryFee = 0.00;
+            message += `Taxa de Entrega: GRÁTIS (Promoção 3+ un!)\n`;
+        } else {
+            message += `Taxa de Entrega: R$ ${settings.deliveryFee.toFixed(2)}\n`;
+        }
+        
+        const total = subtotal - discount + currentDeliveryFee;
         message += `*Total Geral: R$ ${total.toFixed(2)}*\n`;
         message += `-----------------------------\n\n`;
         
@@ -821,4 +915,50 @@ function setupEventListeners() {
             sugestaoFeedback.classList.add("hidden");
         }, 4000);
     });
+
+    // --- Controles de Edição da Logo ---
+    const logoImg = document.getElementById("shop-logo");
+    const editLogoBtn = document.getElementById("edit-logo-btn");
+    const logoUrlInput = document.getElementById("shop-logo-url");
+    const logoFileInput = document.getElementById("shop-logo-file");
+
+    const saveLogoData = (imgSource) => {
+        logoImg.src = imgSource;
+        localStorage.setItem("toc_logo", imgSource);
+        alert("Logo da loja atualizada com sucesso!");
+    };
+
+    if (logoUrlInput) {
+        logoUrlInput.addEventListener("change", (e) => {
+            const val = e.target.value.trim();
+            if (val) {
+                saveLogoData(val);
+            }
+        });
+    }
+
+    if (logoFileInput) {
+        logoFileInput.addEventListener("change", (e) => {
+            if (e.target.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = (event) => saveLogoData(event.target.result);
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+    }
+
+    if (editLogoBtn) {
+        editLogoBtn.addEventListener("click", () => {
+            if (logoFileInput) logoFileInput.click();
+        });
+    }
+
+    // Clicar na logo diretamente no modo editor também abre upload
+    if (logoImg) {
+        logoImg.addEventListener("click", () => {
+            if (isAdminMode && logoFileInput) {
+                logoFileInput.click();
+            }
+        });
+    }
 }

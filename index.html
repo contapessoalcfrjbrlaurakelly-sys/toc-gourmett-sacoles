@@ -20,6 +20,12 @@
     <header class="navbar">
         <div class="nav-container">
             <a href="#" class="logo">
+                <div class="logo-img-wrapper">
+                    <img id="shop-logo" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=100&auto=format&fit=crop&q=80" alt="Logo Toc Gourmet" class="shop-logo">
+                    <button class="btn-edit-logo hidden-admin-only" id="edit-logo-btn" title="Alterar Logo da Loja" type="button">
+                        <i class="ri-pencil-fill"></i>
+                    </button>
+                </div>
                 <span class="logo-accent">Toc</span> Gourmet <span class="logo-tag">Sacolés</span>
             </a>
             <nav class="nav-menu">
@@ -62,8 +68,9 @@
                     </p>
                     <div class="hero-features">
                         <div class="feature-tag"><i class="ri-checkbox-circle-fill"></i> Sem água adicionada</div>
-                        <div class="feature-tag"><i class="ri-checkbox-circle-fill"></i> Ingredientes premium</div>
                         <div class="feature-tag"><i class="ri-checkbox-circle-fill"></i> Super Cremoso</div>
+                        <div class="feature-tag"><i class="ri-shield-check-fill text-gradient"></i> Saquinhos Higiênicos (Proteção Extra)</div>
+                        <div class="feature-tag"><i class="ri-truck-fill text-gradient"></i> Frete Grátis a partir de 3 un.</div>
                     </div>
                     <div class="hero-actions">
                         <a href="#cardapio" class="btn btn-primary btn-lg"><i class="ri-shopping-bag-line"></i> Ver Cardápio</a>
@@ -110,6 +117,16 @@
                         <div class="form-group">
                             <label for="shop-welcome-msg"><i class="ri-message-2-fill"></i> Mensagem de Boas-vindas</label>
                             <textarea id="shop-welcome-msg" rows="2" placeholder="Mensagem inicial no WhatsApp...">Olá! Gostaria de fazer um pedido da Toc Gourmet Sacolés:</textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label><i class="ri-image-edit-fill"></i> Alterar Logo da Loja</label>
+                            <div class="logo-edit-container">
+                                <input type="url" id="shop-logo-url" placeholder="Insira URL da Logo ou faça upload ao lado...">
+                                <label for="shop-logo-file" class="file-upload-label btn-sm">
+                                    <i class="ri-upload-2-line"></i> Subir Logo Local
+                                </label>
+                                <input type="file" id="shop-logo-file" accept="image/*" class="hidden">
+                            </div>
                         </div>
                         <div class="form-group full-width btn-group-right">
                             <button type="button" id="save-settings-btn" class="btn btn-primary"><i class="ri-save-line"></i> Salvar Configurações</button>
@@ -218,19 +235,19 @@
 
                 <div class="dicas-grid">
                     <div class="dica-card">
-                        <div class="dica-icon"><i class="ri-temp-cold-line"></i></div>
-                        <h3>Como Conservar</h3>
-                        <p>Mantenha seus sacolés no congelador ou freezer a uma temperatura de pelo menos -18°C. Retire cerca de 1 a 2 minutos antes de consumir para uma cremosidade ainda mais perfeita!</p>
+                        <div class="dica-icon"><i class="ri-shield-check-line"></i></div>
+                        <h3>Saquinhos Higiênicos</h3>
+                        <p>Prezamos pela máxima higiene! Nossos sacolés vão embalados com uma camada extra de proteção de saquinhos higiênicos, garantindo total segurança para você.</p>
                     </div>
                     <div class="dica-card">
-                        <div class="dica-icon"><i class="ri-cup-line"></i></div>
-                        <h3>Dica Gourmet</h3>
-                        <p>Nossos sacolés são feitos com base pura de Leite Ninho e Leite Condensado de alta qualidade, sem adição de uma única gota d'água. Por isso, são extremamente macios e não cristalizam com gelo!</p>
+                        <div class="dica-icon"><i class="ri-truck-line"></i></div>
+                        <h3>Frete Grátis!</h3>
+                        <p>Peça mais e economize! Nas compras a partir de <strong>3 unidades</strong>, a taxa de entrega é por nossa conta. Aproveite e experimente novos sabores!</p>
                     </div>
-                    <div class="dica-card">
-                        <div class="dica-icon"><i class="ri-cake-3-line"></i></div>
-                        <h3>Eventos & Festas</h3>
-                        <p>Que tal a Toc Gourmet no seu aniversário ou casamento? Produzimos versões mini sob encomenda! Faça sua sugestão ou pedido especial entrando em contato direto pelo nosso canal oficial de WhatsApp.</p>
+                    <div class="dica-card dica-ifood">
+                        <div class="dica-icon"><i class="ri-shopping-basket-line"></i></div>
+                        <h3>Peça pelo iFood</h3>
+                        <p>Quer facilidade? Nos encontre também no <strong>iFood</strong> pesquisando por <strong>toc gourmett</strong>. Peça seus geladinhos com entrega rápida do aplicativo!</p>
                     </div>
                 </div>
 
@@ -372,7 +389,7 @@
     <div id="edit-flavor-modal" class="modal">
         <div class="modal-content card">
             <div class="modal-header">
-                <h3>Editar Sabor Gourmet</h3>
+                <h3 id="modal-flavor-title">Editar Sabor Gourmet</h3>
                 <button class="modal-close" id="close-edit-modal">&times;</button>
             </div>
             <form id="edit-flavor-form">

@@ -1700,3 +1700,108 @@ body.admin-mode .flavor-card-desc {
         right: -100%;
     }
 }
+
+/* --- Novas Funcionalidades (Logo, iFood e Adição de Sabores) --- */
+.logo-img-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.shop-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow-sm);
+    background-color: var(--white);
+}
+
+.btn-edit-logo {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background-color: var(--dark);
+    color: var(--white);
+    border: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.65rem;
+    z-index: 5;
+    transition: var(--transition);
+}
+
+.btn-edit-logo:hover {
+    background-color: var(--primary);
+}
+
+.logo-edit-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+}
+
+.logo-edit-container input {
+    flex-grow: 1;
+}
+
+/* Card de Adição de Sabores */
+.flavor-card.card-add-new {
+    border: 3px dashed rgba(255, 107, 139, 0.4);
+    background-color: rgba(255, 255, 255, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    cursor: pointer;
+    text-align: center;
+    padding: 30px;
+    transition: var(--transition);
+}
+
+.flavor-card.card-add-new:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-light);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-add-new-icon {
+    font-size: 3.5rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+    animation: bounce 3s infinite;
+}
+
+.card-add-new-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.card-add-new-desc {
+    font-size: 0.88rem;
+    color: var(--dark-light);
+}
+
+/* Dica iFood */
+.dica-ifood {
+    border-top: 5px solid #ea1d2c;
+}
+
+.dica-ifood .dica-icon {
+    background-color: #ffe6e7;
+    color: #ea1d2c;
+}
+
